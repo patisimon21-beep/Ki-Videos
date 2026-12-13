@@ -21,3 +21,11 @@
 - Bildmodelle vorhanden (gemini-2.5-flash-image, gemini-3.1-flash-image, gemini-3-pro-image …),
   Gratis-Kontingent für Bilder = 0 → Billing wurde aktiviert, Bilder funktionieren (Test 200).
 - Werkzeug: `scripts/bild.py "Beschreibung" out.png --format 9:16` (Standardmodell gemini-2.5-flash-image).
+
+## 2026-12-13 – Roulette-Demo v2 (Feedback: Flackern, schärfer, mehr Sound)
+- Flackern = kaputte Render-Frames (Chrome-Kachelmuster), bei angle UND swangle. Lösung: `scripts/render_sauber.sh`
+  (Einzelbilder → `scripts/bildcheck.py` findet kaputte → neu rendern → MP4 + Ton, Loudnorm −14 LUFS). IMMER damit rendern.
+- Glas-Unschärfe (backdrop-filter) entfernt (überlastet den Renderer), Schriften werden vorgeladen, 3D mit dpr=2 (schärfer).
+- Eigene Soundeffekte: `scripts/sfx.py` → `reels/public/sfx/` (whoosh, pop, tick/tock, stamp, impact, riser, heartbeat, ding, roll).
+  Einbau mit `<Sfx at={sek} name="..." vol={..} />` aus lib/ui.tsx.
+- Neu: Zoom-Stöße auf Schlüsselwörtern (`punch`), Wackler bei „oder?“, Countdown pulsiert + letzte Sekunde rot, Ende „ZEIT UM!“ + Blitz + Impact.

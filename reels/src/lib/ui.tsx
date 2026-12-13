@@ -1,4 +1,4 @@
-import {interpolate, spring, useCurrentFrame, useVideoConfig, Easing} from 'remotion';
+import {Audio, interpolate, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig, Easing} from 'remotion';
 import {C} from './brand';
 
 export const useT = () => { const f = useCurrentFrame(); const {fps} = useVideoConfig(); return {t: f / fps, f, fps}; };
@@ -19,7 +19,7 @@ export const Card: React.FC<{at: number; out?: number; glow?: string; style?: Re
     <div style={{
       position: 'absolute', background: `linear-gradient(160deg, rgba(255,255,255,0.10), ${C.glass})`,
       border: `2px solid ${glow}`, borderRadius: 34, boxShadow: `0 0 40px ${glow}55, inset 0 0 30px ${glow}22`,
-      backdropFilter: 'blur(14px)', padding: '28px 36px', color: C.white,
+      padding: '28px 36px', color: C.white,
       opacity: s * o, transform: `translateY(${(1 - s) * 60}px) scale(${0.9 + 0.1 * s})`, ...style,
     }}>{children}</div>
   );
@@ -62,15 +62,29 @@ export const Countdown: React.FC<{at: number; seconds?: number; size?: number; s
   const n = Math.max(1, seconds - Math.floor(el));
   const prog = interpolate(el, [0, seconds], [0, 1], {easing: Easing.linear});
   const r = size / 2 - 10, c = 2 * Math.PI * r;
+  const frac = el - Math.floor(el);
+  const pulse = el >= seconds ? 0 : 0.16 * Math.exp(-frac * 9);
+  const col = n === 1 ? C.red : C.gold;
   return (
-    <div style={{position: 'absolute', width: size, height: size, transform: `scale(${s})`, ...style}}>
+    <div style={{position: 'absolute', width: size, height: size, transform: `scale(${s * (1 + pulse)})`,
+      filter: `drop-shadow(0 0 ${18 + 60 * pulse}px ${col}aa)`, ...style}}>
       <svg width={size} height={size} style={{position: 'absolute'}}>
         <circle cx={size / 2} cy={size / 2} r={r} stroke={C.stroke} strokeWidth={10} fill="rgba(8,6,20,0.6)" />
-        <circle cx={size / 2} cy={size / 2} r={r} stroke={C.gold} strokeWidth={10} fill="none" strokeLinecap="round"
+        <circle cx={size / 2} cy={size / 2} r={r} stroke={col} strokeWidth={12} fill="none" strokeLinecap="round"
           strokeDasharray={c} strokeDashoffset={c * prog} transform={`rotate(-90 ${size / 2} ${size / 2})`} />
       </svg>
       <div style={{position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center',
-        fontFamily: 'Space Grotesk', fontWeight: 700, fontSize: size * 0.5, color: C.gold}}>{n}</div>
+        fontFamily: 'Space Grotesk', fontWeight: 700, fontSize: size * 0.52, color: col}}>{n}</div>
     </div>
   );
 };
+
+// Soundeffekt ab Sekunde `at` (Dateien aus public/sfx, selbst erzeugt mit scripts/sfx.py)
+export const Sfx: React.FC<{at: number; name: string; vol?: number}> = ({at, name, vol = 0.6}) => {
+  const {fps} = useVideoConfig();
+  return <Sequence from={Math.round(at * fps)} layout="none"><Audio src={staticFile(`sfx/${name}.mp3`)} volume={vol} /></Sequence>;
+};
+
+// kurzer Zoom-Stoss auf wichtigen Woertern: Summe abklingender Impulse
+export const punch = (t: number, beats: number[], amp = 0.03) =>
+  1 + beats.reduce((a, b) => a + (t >= b ? amp * Math.exp(-(t - b) * 7) * Math.min(1, (t - b) * 25) : 0), 0);

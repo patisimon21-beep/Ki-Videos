@@ -24,3 +24,9 @@ Account-Name, Farbwelt, Stimme, erste Themen.
 - Schriften: Space Grotesk (Titel), Inter (Text), JetBrains Mono (Labels/Sticker).
 - Glas-Karten mit farbigem Glow, schräge Sticker für Zitate („MUSS DOCH KOMMEN“), Countdown-Ring zum Mitraten.
 - 3D-Objekt zum Thema in der unteren Hälfte, oben Titel + Karten, Untertitel bei y≈1530.
+
+## Sound (Feedback 2026-12-13: „muss mehr catchen“)
+- Jeder Auftritt hat einen Sound: Karten = Whoosh, Punkte/Antworten = Pop, Zitat-Sticker = Stempel.
+- Countdown: Tick je Sekunde + Herzschlag + Riser, am Ende Impact + Blitz.
+- Leise Atmo passend zum Thema (z. B. rollende Kugel). Stimme immer klar vorne, Endmix −14 LUFS.
+- Nur eigene, per Code erzeugte Sounds (scripts/sfx.py), keine Musik.

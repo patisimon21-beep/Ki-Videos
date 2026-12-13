@@ -66,7 +66,7 @@ export const Roulette3D: React.FC<{style?: React.CSSProperties; width?: number; 
   const camY = d * Math.sin(el);
   const camZ = d * Math.cos(el);
   return (
-    <ThreeCanvas width={width} height={height} style={style} camera={{fov: 30, position: [0, camY, camZ]}}
+    <ThreeCanvas width={width} height={height} style={style} dpr={2} camera={{fov: 30, position: [0, camY, camZ]}}
       gl={{alpha: true, antialias: true}} onCreated={({camera, gl}) => {camera.lookAt(0, 0, 0); gl.setClearColor(0x000000, 0);}}>
       <CameraLook y={camY} z={camZ} />
       <ambientLight intensity={0.35} />
