@@ -1,6 +1,6 @@
 # Rätsel 3: „3 Türen, 1 Auto“ (Ziegenproblem)
 
-Status: Skript fertig. NICHT bauen, bis die Person ausdrücklich „bauen“ sagt (Wunsch 2026-12-13). Gemini-Key noch nicht gespeichert.
+Status: gebaut (raetsel3-v2.mp4), noch nicht gepostet
 Variante: Rätsel, NICHT auflösen → Kommentare. Auflösung = eigenes Folgevideo (Serie).
 Ziel-Länge: ca. 35 s, 9:16.
 

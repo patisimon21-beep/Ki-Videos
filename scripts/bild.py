@@ -8,9 +8,15 @@ ap = argparse.ArgumentParser()
 ap.add_argument('prompt'); ap.add_argument('out')
 ap.add_argument('--modell', default='gemini-2.5-flash-image')
 ap.add_argument('--format', default=None, help='z.B. 1:1, 9:16, 16:9')
+ap.add_argument('--ref', action='append', default=[], help='Referenzbild(er) fuer gleichen Stil/gleiche Figur')
 a = ap.parse_args()
 
-body = {'contents': [{'parts': [{'text': a.prompt}]}]}
+parts = []
+for r in a.ref:
+    mime = 'image/png' if r.lower().endswith('.png') else 'image/jpeg'
+    parts.append({'inline_data': {'mime_type': mime, 'data': base64.b64encode(open(r, 'rb').read()).decode()}})
+parts.append({'text': a.prompt})
+body = {'contents': [{'parts': parts}]}
 if a.format:
     body['generationConfig'] = {'imageConfig': {'aspectRatio': a.format}}
 req = urllib.request.Request(

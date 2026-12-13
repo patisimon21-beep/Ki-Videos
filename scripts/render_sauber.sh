@@ -8,22 +8,22 @@ HERE=$(cd "$(dirname "$0")" && pwd)
 TMP=$(mktemp -d); trap 'rm -rf "$TMP"' EXIT
 R="npx remotion"; B="--browser-executable=/opt/pw-browsers/chromium --gl=$GL --log=error"
 echo "1/4 Einzelbilder rendern …"
-$R render src/index.ts "$COMP" "$TMP/f" --sequence --image-format=png --concurrency=1 $B >/dev/null
-N=$(ls "$TMP/f" | head -1 | sed -E 's/.*-([0-9]+)\.png/\1/' | wc -c); N=$((N-1))
+$R render src/index.ts "$COMP" "$TMP/f" --sequence --image-format=png --concurrency=1 $B
+N=$(ls "$TMP/f" | sed -n 1p | sed -E 's/.*-([0-9]+)\.png/\1/' | wc -c); N=$((N-1))
 for runde in 1 2 3 4; do
   BAD=$(python3 "$HERE/bildcheck.py" "$TMP/f")
   [ -z "$BAD" ] && { echo "2/4 Alle Bilder sauber."; break; }
   echo "2/4 Runde $runde: kaputte Bilder $BAD → neu rendern"
   for i in $BAD; do
     f=$(ls "$TMP/f" | sed -n "$((i+1))p")
-    $R still src/index.ts "$COMP" "$TMP/f/$f" --frame="$i" --image-format=png $B >/dev/null
+    $R still src/index.ts "$COMP" "$TMP/f/$f" --frame="$i" --image-format=png $B
   done
 done
 [ -n "$(python3 "$HERE/bildcheck.py" "$TMP/f")" ] && { echo "FEHLER: immer noch kaputte Bilder"; exit 1; }
 echo "3/4 Ton rendern …"
-$R render src/index.ts "$COMP" "$TMP/ton.wav" --codec=wav $B >/dev/null
+$R render src/index.ts "$COMP" "$TMP/ton.wav" --codec=wav $B
 echo "4/4 Video bauen …"
-FIRST=$(ls "$TMP/f" | head -1); PAT=$(echo "$FIRST" | sed -E "s/[0-9]+\.png$/%0${#N}d.png/")
+FIRST=$(ls "$TMP/f" | sed -n 1p); PAT=$(echo "$FIRST" | sed -E "s/[0-9]+\.png$/%0${#N}d.png/")
 PAT=$(echo "$FIRST" | sed -E 's/([0-9]+)\.png$//')
 DIG=$(echo "$FIRST" | sed -E 's/.*-([0-9]+)\.png$/\1/'); DIG=${#DIG}
 ffmpeg -y -loglevel error -framerate 30 -start_number 0 -i "$TMP/f/${PAT}%0${DIG}d.png" -i "$TMP/ton.wav" \

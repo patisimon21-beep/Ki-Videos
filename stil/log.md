@@ -49,3 +49,10 @@
 ## 2026-12-13 – Instagram verbunden
 - @nochmal.nachdenken per API verbunden, Upload-Test ok (nichts veröffentlicht). Anzeigename steht noch auf „falschgedacht“.
 - 2026-12-13: ERSTES REEL GEPOSTET auf @nochmal.nachdenken: Roulette/Spielerfehler v3, Media-ID 18133497950474315, https://www.instagram.com/reel/Dg6AwLyB9DX/ – Caption in skripte/2026-12-13-roulette-caption.txt. Versprochen: Auflösung (Teil 2) im nächsten Video.
+
+## 2026-12-13 – Rätsel 3 (Ziegenproblem) gebaut
+- 40 s, 3D-Türen (Doors3D), Glühbirnen-Maskottchen als Moderator, Ziege und Auto als Gemini-Bilder (freigestellt).
+- George-Stimme 1.1x schneller, eigene Sounds: Türknarzen, Ziegen-Meckern, Ticks, Herzschlag.
+- Countdown sitzt unter den Türen (auf Tür 2 sah die "2" doppelt aus).
+- render_sauber.sh repariert (brach bei vielen Bildern still ab, `head -1` + pipefail).
+- Video: raetsel3-v2.mp4, 0 kaputte Bilder, −14 LUFS. Caption: skripte/2026-12-13-raetsel-3-caption.txt. Noch NICHT gepostet.

@@ -150,6 +150,24 @@ def klack(seed=0, d=0.25):
     x += hp(noise(d), 4000) * np.exp(-tt / 0.0015) * 0.6
     return verb(x, 0.25, 0.12)
 
+# Holztuer: Knarzen (rauer Saegezahn mit zitternder Tonhoehe) + dumpfer Anschlag am Ende
+def tuer(d=0.9):
+    tt = t(d); f = 170 + 60 * np.sin(2 * np.pi * 1.3 * tt) + 25 * rng.standard_normal(len(tt)).cumsum() / np.sqrt(np.arange(1, len(tt) + 1))
+    ph = np.cumsum(f) / SR; saw = 2 * (ph % 1) - 1
+    cr = bp(saw * (0.5 + 0.5 * (rng.random(len(tt)) > 0.6)), 400, 2600) * np.clip(np.sin(np.pi * tt / (d * 0.8)), 0, 1)
+    th = np.zeros(len(tt)); n0 = int(SR * (d - 0.25)); seg = sweep(90, 50, 0.25) * env(int(SR * 0.25), 0.002, 0.08, 6)
+    th[n0:n0 + len(seg)] = seg[:len(th) - n0]
+    return verb(cr * 0.6 + th * 0.9 + lp(noise(d), 600) * np.clip(np.sin(np.pi * tt / d), 0, 1) * 0.15, 0.5, 0.25)
+
+# Ziegen-Maeh: obertonreicher Ton mit schnellem Meckern (Amplituden-Zittern) und Formanten
+def maeh(d=0.75):
+    tt = t(d); f0 = 440 - 70 * (tt / d)
+    ph = np.cumsum(f0) / SR; saw = 2 * (ph % 1) - 1
+    am = 0.45 + 0.55 * (0.5 + 0.5 * np.sin(2 * np.pi * 21 * tt)) ** 1.5
+    x = sum(g * bp(saw, f - f * 0.15, f + f * 0.15) for f, g in [(750, 1.0), (1250, 0.7), (2700, 0.35)])
+    e = np.clip(np.minimum(tt / 0.05, (d - tt) / 0.25), 0, 1)
+    return verb(np.tanh(x * am * e * 2.5), 0.3, 0.15)
+
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
     save('whoosh', whoosh()); save('whoosh-kurz', whoosh(0.3, 600, 6000))
@@ -159,3 +177,4 @@ if __name__ == '__main__':
     save('heartbeat', heartbeat()); save('ding', ding()); save('roll', roll(), 0.6)
     save('pad', pad(), 0.7); save('kugel-rollen', kugel_rollen(), 0.6)
     for k in range(4): save(f'klack{k + 1}', klack(k))
+    save('pad-lang', pad(44.0), 0.7); save('tuer', tuer()); save('maeh', maeh())

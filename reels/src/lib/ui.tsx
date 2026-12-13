@@ -37,10 +37,14 @@ export const Sticker: React.FC<{at: number; out?: number; color: string; text: s
 };
 
 // Untertitel unten: gesprochenes Wort hell, Rest grau; Zeilen à max. N Wörter
-export const Captions: React.FC<{words: [number, number, string][]; per?: number; y?: number}> = ({words, per = 4, y = 1330}) => {
+export const Captions: React.FC<{words: [number, number, string][]; per?: number; y?: number; sentences?: boolean}> = ({words, per = 4, y = 1330, sentences = false}) => {
   const {t} = useT();
   const groups: [number, number, string][][] = [];
-  words.forEach((w, i) => { if (i % per === 0) groups.push([]); groups[groups.length - 1].push(w); });
+  words.forEach((w, i) => {
+    const prev = words[i - 1]; const cur = groups[groups.length - 1];
+    const neu = sentences ? (!cur || cur.length >= per || /[.?!:]$/.test(prev?.[2] ?? '')) : i % per === 0;
+    if (neu) groups.push([]); groups[groups.length - 1].push(w);
+  });
   const g = groups.find((gr, i) => t < (groups[i + 1]?.[0][0] ?? 1e9)) ?? groups[groups.length - 1];
   if (!g || t < g[0][0] - 0.1) return null;
   return (
