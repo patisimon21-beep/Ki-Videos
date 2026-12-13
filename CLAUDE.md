@@ -21,10 +21,13 @@ Text-Stil, Ton/Stimme/Musik, Call-to-Action, was übernommen werden soll.
 Fremde Videos nur zur Analyse, kein Material daraus übernehmen.
 
 ## Werkzeuge
-Remotion (`reels/`, rendern mit `--browser-executable=/opt/pw-browsers/chromium --image-format=png --crf=12`),
+Remotion (`reels/`, offizielle Skills in `.claude/skills/`, rendern mit `--browser-executable=/opt/pw-browsers/chromium --image-format=png --crf=12`),
 FFmpeg, Whisper, Gemini-Bilder (`scripts/bild.py`, Billing aktiv), rembg (`scripts/freistellen.py`), Klon (`scripts/klon.py`), ElevenLabs-Stimme
 (API-Key liegt in der Umgebung, Header xi-api-key). Text muss gestochen scharf sein.
 Keine unlizenzierte Musik einbauen – Musik fügt die Person in Instagram hinzu.
+
+## 3D (Blender)
+Blender + Blender-MCP + FFmpeg-MCP sind eingerichtet, Details und Tipps: `stil/setup-3d.md`.
 
 ## Instagram API (verbunden 2026-12-13)
 - Konto **@nochmal.nachdenken**, Instagram-Konto-ID `17841451255756474` (Business-Portfolio 178399919888334).

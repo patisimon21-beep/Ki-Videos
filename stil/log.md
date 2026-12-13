@@ -56,3 +56,6 @@
 - Countdown sitzt unter den Türen (auf Tür 2 sah die "2" doppelt aus).
 - render_sauber.sh repariert (brach bei vielen Bildern still ab, `head -1` + pipefail).
 - Video: raetsel3-v2.mp4, 0 kaputte Bilder, −14 LUFS. Caption: skripte/2026-12-13-raetsel-3-caption.txt. Noch NICHT gepostet.
+
+## 2026-12-13 – 3D-Setup
+- Blender, Blender-MCP, FFmpeg-MCP (ffmpeg-mcp-lite), Remotion-Skills eingerichtet und getestet, Details stil/setup-3d.md.
