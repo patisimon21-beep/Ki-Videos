@@ -29,3 +29,6 @@
 - Eigene Soundeffekte: `scripts/sfx.py` → `reels/public/sfx/` (whoosh, pop, tick/tock, stamp, impact, riser, heartbeat, ding, roll).
   Einbau mit `<Sfx at={sek} name="..." vol={..} />` aus lib/ui.tsx.
 - Neu: Zoom-Stöße auf Schlüsselwörtern (`punch`), Wackler bei „oder?“, Countdown pulsiert + letzte Sekunde rot, Ende „ZEIT UM!“ + Blitz + Impact.
+
+## 2026-12-13 – Account-Name
+- @nochmal.nachdenken gesichert (@falschgedacht war vergeben).

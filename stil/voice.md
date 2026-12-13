@@ -16,8 +16,13 @@ Kein gefilmtes Material – alles Motion-Graphics (Remotion) + Erzählerstimme (
 Format und Dramaturgie übernehmen ist ok – Name, Logo, Figuren, Kopfzeilen-Design und Farbwelt
 von "Hintergedanke" NICHT 1:1 nachbauen. Eigener Name + eigene Farbwelt.
 
+## Account
+- Instagram: **@nochmal.nachdenken** (seit 2026-12-13)
+- Namensfeld: „Nochmal nachdenken | Denkfehler & Rätsel“
+- Wiederkehrender Satz/Abspann: „Nochmal nachdenken?“ bzw. CTA „Folg für den nächsten Denkfehler“.
+
 ## Offen
-Account-Name, Farbwelt, Stimme, erste Themen.
+Endgültige Farbwelt/Logo, Stimme (George ist Favorit), Reihenfolge der Themen.
 
 ## Look (Stand Demo 2026-12-13, vorläufig – Name/Farben noch offen)
 - Hintergrund Nachtviolett-Verlauf (#0d0a1f → #1c1240), Akzente Gold #f5c451, Rot #ff3b5c, Grün #2ee59d.
