@@ -2,7 +2,7 @@
 """KI-Bild mit Google Gemini erzeugen.
 Nutzung: python3 scripts/bild.py "Beschreibung" ausgabe.png [--modell gemini-2.5-flash-image] [--format 9:16]
 Der API-Key wird vom Netzwerk-Proxy automatisch angehängt (Network secret, Header x-goog-api-key)."""
-import argparse, base64, json, sys, urllib.request
+import argparse, base64, json, os, sys, urllib.request
 
 ap = argparse.ArgumentParser()
 ap.add_argument('prompt'); ap.add_argument('out')
@@ -21,7 +21,8 @@ if a.format:
     body['generationConfig'] = {'imageConfig': {'aspectRatio': a.format}}
 req = urllib.request.Request(
     f'https://generativelanguage.googleapis.com/v1beta/models/{a.modell}:generateContent',
-    data=json.dumps(body).encode(), headers={'Content-Type': 'application/json'})
+    data=json.dumps(body).encode(), headers={'Content-Type': 'application/json',
+             **({'x-goog-api-key': os.environ['GEMINI_API_KEY']} if os.environ.get('GEMINI_API_KEY') else {})})
 try:
     d = json.load(urllib.request.urlopen(req, timeout=180))
 except urllib.error.HTTPError as e:

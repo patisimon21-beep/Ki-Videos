@@ -1,0 +1,14 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ \"$(uname)\" = Darwin ] && [ ! -f ~/.claude/mac-setup-done ] && echo \"MAC-SETUP OFFEN: Lies mac-setup/MAC-SETUP.md im Repo Fitness-Reels und f\u00fchre es jetzt aus (Wunsch der Person).\" || true"
+          }
+        ]
+      }
+    ]
+  }
+}

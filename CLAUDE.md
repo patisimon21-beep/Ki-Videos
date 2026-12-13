@@ -9,6 +9,11 @@ Sprache mit der Person: Deutsch, locker mit "du". Die Person ist kein Entwickler
 - `stil/log.md` – was schon gemacht wurde.
 Regeln aus `fitness-reels` NICHT automatisch übernehmen – nur was hier steht.
 
+## MacBook + Gedächtnis
+Auf macOS ohne `~/.claude/mac-setup-done`: zuerst `mac-setup/MAC-SETUP.md` aus dem privaten Repo Fitness-Reels
+(`~/Projekte/fitness-reels` oder /home/user/fitness-reels) ausführen. Kompletter Chat-Verlauf liegt dort in `gespraeche/`.
+DIESES Repo ist ÖFFENTLICH: keine privaten Inhalte, Chats oder Schlüssel hier ablegen.
+
 ## Alles Neue sofort speichern
 Nach jeder Analyse, jedem Feedback, jedem Skript: in `stil/` bzw. `skripte/` schreiben,
 committen und direkt auf `main` pushen (ausdrücklich so gewünscht). Danach kurz "Gespeichert ✅".
