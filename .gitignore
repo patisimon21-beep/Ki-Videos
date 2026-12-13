@@ -5,3 +5,4 @@ out/
 *.wav
 public/*.mp4
 __pycache__/
+/*.mp3
