@@ -15,3 +15,8 @@
 - Skript in `skripte/2026-12-13-raetsel-3-tueren.md`. Bau startet, sobald der Gemini-Key in den Umgebungs-Einstellungen hinterlegt ist
   (Network secret: Host generativelanguage.googleapis.com, Header x-goog-api-key).
 - Hinweis: Key wurde einmal im Chat gezeigt → in Google AI Studio löschen und neuen anlegen.
+
+## 2026-12-13 – Gemini-Key eingerichtet
+- Network secret gespeichert (Host generativelanguage.googleapis.com, Header x-goog-api-key), Test: 200, 70 Modelle.
+- Bildmodelle vorhanden (gemini-2.5-flash-image, gemini-3.1-flash-image, gemini-3-pro-image …),
+  aber Gratis-Kontingent für Bilder = 0 → 429. Bilder gehen erst mit aktivierter Abrechnung (Billing) in AI Studio.
