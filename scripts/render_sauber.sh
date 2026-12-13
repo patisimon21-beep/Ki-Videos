@@ -8,7 +8,7 @@ HERE=$(cd "$(dirname "$0")" && pwd)
 TMP=$(mktemp -d); trap 'rm -rf "$TMP"' EXIT
 R="npx remotion"; B="--browser-executable=/opt/pw-browsers/chromium --gl=$GL --log=error"
 echo "1/4 Einzelbilder rendern …"
-$R render src/index.ts "$COMP" "$TMP/f" --sequence --image-format=png --concurrency=2 $B >/dev/null
+$R render src/index.ts "$COMP" "$TMP/f" --sequence --image-format=png --concurrency=1 $B >/dev/null
 N=$(ls "$TMP/f" | head -1 | sed -E 's/.*-([0-9]+)\.png/\1/' | wc -c); N=$((N-1))
 for runde in 1 2 3 4; do
   BAD=$(python3 "$HERE/bildcheck.py" "$TMP/f")

@@ -119,6 +119,37 @@ def roll(d=10.0):
         pos += rng.uniform(0.06, 0.11) * (1 + pos / d * 0.8)
     return verb(x, 0.4, 0.2)
 
+# Ruhige Klangflaeche: warmer Akkord, langsam atmend (beruhigend, leise drunterlegen)
+def pad(d=12.0, notes=(146.83, 174.61, 220.0, 329.63, 440.0)):
+    tt = t(d); x = np.zeros(len(tt))
+    for i, f in enumerate(notes):
+        for det in (-0.12, 0.0, 0.13):           # leicht verstimmt = Waerme
+            ph = rng.uniform(0, 2 * np.pi)
+            x += (np.sin(2 * np.pi * (f + det) * tt + ph) + 0.25 * np.sin(2 * np.pi * 2 * (f + det) * tt + ph)) / (1 + i * 0.35)
+    x *= 0.8 + 0.2 * np.sin(2 * np.pi * 0.11 * tt)  # langsames Atmen
+    x = lp(x, 1400)
+    e = np.minimum(1, np.minimum(tt / 2.0, (d - tt) / 2.5)); x *= np.clip(e, 0, 1)
+    return verb(x, 1.2, 0.35)
+
+# Kugel: leises, weiches Rollen auf Holz (ohne Zischen)
+def kugel_rollen(d=10.0):
+    tt = t(d)
+    x = lp(bp(noise(d), 300, 1400), 1600) * (0.6 + 0.4 * np.sin(2 * np.pi * 0.67 * tt) ** 2)
+    pos = 0.03
+    while pos < d - 0.03:                          # feines Rattern der Kugel
+        n0 = int(SR * pos); c = bp(noise(0.008), 1200, 3500) * env(int(SR * 0.008), 0.0005, 0.003, 6)
+        x[n0:n0 + len(c)] += c * rng.uniform(0.3, 0.7); pos += rng.uniform(0.035, 0.07)
+    e = np.minimum(1, np.minimum(tt / 0.4, (d - tt) / 0.4)); return lp(x * np.clip(e, 0, 1), 3000)
+
+# Kugel-Klack: harte Kugel auf Metallsteg + Holz (Modal-Synthese), Varianten
+def klack(seed=0, d=0.25):
+    r = np.random.default_rng(100 + seed); tt = t(d); x = np.zeros(len(tt))
+    for f, a, dec in [(2900, 1.0, 0.012), (4700, 0.7, 0.009), (6800, 0.45, 0.006), (9300, 0.2, 0.004)]:
+        f *= r.uniform(0.92, 1.08); x += a * np.sin(2 * np.pi * f * tt) * np.exp(-tt / dec)
+    fb = r.uniform(520, 760); x += 0.9 * np.sin(2 * np.pi * fb * tt) * np.exp(-tt / 0.035)
+    x += hp(noise(d), 4000) * np.exp(-tt / 0.0015) * 0.6
+    return verb(x, 0.25, 0.12)
+
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
     save('whoosh', whoosh()); save('whoosh-kurz', whoosh(0.3, 600, 6000))
@@ -126,3 +157,5 @@ if __name__ == '__main__':
     save('tick', tick()); save('tock', tick(1250, 0.1))
     save('stamp', stamp()); save('impact', impact()); save('riser', riser())
     save('heartbeat', heartbeat()); save('ding', ding()); save('roll', roll(), 0.6)
+    save('pad', pad(), 0.7); save('kugel-rollen', kugel_rollen(), 0.6)
+    for k in range(4): save(f'klack{k + 1}', klack(k))

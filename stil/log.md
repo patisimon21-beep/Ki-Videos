@@ -37,3 +37,11 @@
 - `profil/`: v1 Gold-Gehirn mit Ring, v2 Gold-Fragezeichen mit Kreispfeil, v3 Glühbirnen-Maskottchen, v4 scharfe Grafik
   (Fragezeichen im Kreispfeil = „nochmal nachdenken“, Quelle `profil/logo-grafik.html`). Gemini-Bilder als 1:1, Originale + nah-Zooms.
 - Entscheidung der Person steht noch aus.
+
+## 2026-12-13 – Roulette-Demo v3 (Feedback: Sounds zu laut, Rauschen nervt, Text flackert)
+- Text-Flackern = Untertitel fehlten in einzelnen Frames, wenn mit 2 parallelen Prozessen gerendert wurde.
+  Mit `--concurrency=1`: 0 Fehler (und sogar schneller). render_sauber.sh nutzt jetzt immer concurrency 1.
+- Rauschen (roll.mp3) raus. Neu: ruhige Klangfläche `pad.mp3` (warmer Akkord, leise ~0.16),
+  Kugel: `kugel-rollen.mp3` (weich, ~0.13) + `klack1-4.mp3` beim Hüpfen ins Fach.
+- Kugel fällt am Ende sichtbar ins Fach (Roulette3D `dropAt`, Sprünge bei ballBounces()).
+- Alle Effekte ca. halb so laut, Stimme klar vorne, Endmix ≈ −14/−15 LUFS.

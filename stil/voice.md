@@ -33,5 +33,8 @@ Endgültige Farbwelt/Logo, Stimme (George ist Favorit), Reihenfolge der Themen.
 ## Sound (Feedback 2026-12-13: „muss mehr catchen“)
 - Jeder Auftritt hat einen Sound: Karten = Whoosh, Punkte/Antworten = Pop, Zitat-Sticker = Stempel.
 - Countdown: Tick je Sekunde + Herzschlag + Riser, am Ende Impact + Blitz.
-- Leise Atmo passend zum Thema (z. B. rollende Kugel). Stimme immer klar vorne, Endmix −14 LUFS.
+- Effekte DEZENT (Feedback v2: zu laut). Kein Rauschen als Hintergrund (nervt)!
+- Darunter immer eine leise, ruhige Klangfläche (pad.mp3) – beruhigt, füllt die Stille.
+- Objekte bekommen eigene, echte Sounds (z. B. Kugel: weiches Rollen + Klacken).
+- Stimme immer klar vorne, Endmix ≈ −14 LUFS.
 - Nur eigene, per Code erzeugte Sounds (scripts/sfx.py), keine Musik.

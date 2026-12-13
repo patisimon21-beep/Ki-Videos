@@ -54,12 +54,29 @@ const Wheel: React.FC<{spin: number}> = ({spin}) => {
   );
 };
 
-export const Roulette3D: React.FC<{style?: React.CSSProperties; width?: number; height?: number}> = ({style, width = 1080, height = 1000}) => {
+// Kugel faellt ins Fach: Absprung bei BOUNCES[0], Landungen bei den folgenden Zeiten (Sekunden)
+export const ballBounces = (end: number) => [end - 0.85, end - 0.55, end - 0.32, end - 0.17, end - 0.07, end];
+const HOPS = [0.16, 0.1, 0.055, 0.028, 0.012];
+
+export const Roulette3D: React.FC<{style?: React.CSSProperties; width?: number; height?: number; dropAt?: number}> = ({style, width = 1080, height = 1000, dropAt}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const t = frame / fps;
   const spin = t * 1.9;
-  const ballA = -t * 4.2;
+  // Kugelwinkel: rollt schneller als das Rad (-4.2), bremst beim Fallen auf Radtempo (-1.9) und bleibt im Fach
+  let ballA = -t * 4.2, ballR = 2.75, ballY = 0.42;
+  if (dropAt !== undefined) {
+    const B = ballBounces(dropAt); const a = B[0], b = dropAt;
+    if (t > a) {
+      const tt = Math.min(t, b) - a;
+      ballA = -4.2 * a - 4.2 * tt + (2.3 * tt * tt) / (2 * (b - a));
+      if (t > b) ballA += -1.9 * (t - b);
+      ballR = 2.75 - 0.2 * Math.min(1, (t - a) / (b - a));
+      const k = B.findIndex((x, i) => i < B.length - 1 && t >= x && t < B[i + 1]);
+      if (k >= 0) ballY = 0.42 + HOPS[k] * Math.sin(Math.PI * (t - B[k]) / (B[k + 1] - B[k]));
+      else ballY = 0.36;
+    }
+  }
   // langsame Kamerafahrt: von oben-weit zu flacher-naeher
   const d = interpolate(t, [0, 8.5], [15.5, 13.2], {easing: Easing.inOut(Easing.cubic)});
   const el = interpolate(t, [0, 8.5], [58, 44], {easing: Easing.inOut(Easing.cubic)}) * Math.PI / 180;
@@ -74,7 +91,7 @@ export const Roulette3D: React.FC<{style?: React.CSSProperties; width?: number; 
       <pointLight position={[-5, 2, -3]} intensity={40} color="#7a4dff" />
       <pointLight position={[5, 2, 3]} intensity={25} color="#ff3b5c" />
       <Wheel spin={spin} />
-      <mesh position={[Math.cos(ballA) * 2.75, 0.42, Math.sin(ballA) * 2.75]}>
+      <mesh position={[Math.cos(ballA) * ballR, ballY, Math.sin(ballA) * ballR]}>
         <sphereGeometry args={[0.13, 32, 32]} />
         <meshStandardMaterial color="#ffffff" roughness={0.1} metalness={0.1} emissive="#ffffff" emissiveIntensity={0.15} />
       </mesh>

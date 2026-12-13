@@ -2,7 +2,7 @@ import {AbsoluteFill, Audio, interpolate, staticFile} from 'remotion';
 import {Brain, Question} from '@phosphor-icons/react';
 import {C, Fonts} from './lib/brand';
 import {Captions, Card, Countdown, Sfx, Sticker, punch, useIn, useT} from './lib/ui';
-import {Roulette3D} from './lib/Roulette3D';
+import {Roulette3D, ballBounces} from './lib/Roulette3D';
 import {demoWords} from './demoWords';
 
 const Dot: React.FC<{at: number; color: string}> = ({at, color}) => {
@@ -35,7 +35,7 @@ export const DemoSpielerfehler: React.FC = () => {
         {/* weicher Lichtschein unter dem Rad */}
         <div style={{position: 'absolute', top: 810, left: 40, width: 1000, height: 640, borderRadius: '50%',
           background: `radial-gradient(ellipse, ${C.red}33, ${C.bg2}55 45%, transparent 70%)`, filter: 'blur(20px)'}} />
-        <Roulette3D style={{position: 'absolute', top: 610}} />
+        <Roulette3D style={{position: 'absolute', top: 610}} dropAt={T.end} />
         <AbsoluteFill style={{background: `radial-gradient(ellipse at 50% 62%, transparent 40%, rgba(5,3,15,${0.85 * vign}) 80%)`}} />
 
         {/* Titel */}
@@ -87,25 +87,28 @@ export const DemoSpielerfehler: React.FC = () => {
 
       {/* Ton: Stimme + eigene Soundeffekte */}
       <Audio src={staticFile('demo-voice.mp3')} volume={1} />
-      <Audio src={staticFile('sfx/roll.mp3')} volume={(f) => interpolate(f / 30, [0, 0.4, T.end, T.end + 0.6], [0, 0.4, 0.4, 0], {extrapolateRight: 'clamp'})} />
-      <Sfx at={0} name="whoosh" vol={0.55} />
-      <Sfx at={0.35} name="whoosh-kurz" vol={0.3} />
-      {[0, 1, 2, 3, 4].map((k) => <Sfx key={k} at={T.dots + k * 0.22} name="pop-hoch" vol={0.45} />)}
-      <Sfx at={T.card1Out} name="whoosh-kurz" vol={0.3} />
-      <Sfx at={T.card2} name="whoosh" vol={0.4} />
-      <Sfx at={T.sticker} name="stamp" vol={0.7} />
-      <Sfx at={T.oder} name="pop" vol={0.5} />
-      <Sfx at={T.card2Out} name="whoosh-kurz" vol={0.3} />
-      <Sfx at={T.choiceA} name="pop" vol={0.55} />
-      <Sfx at={T.choiceB} name="pop-hoch" vol={0.55} />
-      <Sfx at={T.count} name="tick" vol={0.75} />
-      <Sfx at={T.count + 1} name="tick" vol={0.75} />
-      <Sfx at={T.count + 2} name="tock" vol={0.85} />
-      <Sfx at={T.count} name="heartbeat" vol={0.6} />
-      <Sfx at={T.count + 1} name="heartbeat" vol={0.7} />
-      <Sfx at={T.count + 2} name="heartbeat" vol={0.8} />
-      <Sfx at={T.count} name="riser" vol={0.32} />
-      <Sfx at={T.end} name="impact" vol={0.55} />
+      {/* ruhige Klangflaeche, ganz leise */}
+      <Audio src={staticFile('sfx/pad.mp3')} volume={(f) => interpolate(f / 30, [0, 1, 9, 9.6], [0, 0.16, 0.16, 0.05], {extrapolateRight: 'clamp'})} />
+      {/* Kugel: weiches Rollen bis zum Absprung, dann Klacken bis sie im Fach liegt */}
+      <Audio src={staticFile('sfx/kugel-rollen.mp3')} volume={(f) => interpolate(f / 30, [0, 0.5, ballBounces(T.end)[0], ballBounces(T.end)[1]], [0, 0.13, 0.13, 0], {extrapolateRight: 'clamp'})} />
+      {ballBounces(T.end).map((b, i) => <Sfx key={'k' + i} at={b} name={`klack${(i % 4) + 1}`} vol={[0.32, 0.42, 0.34, 0.26, 0.2, 0.3][i]} />)}
+      {/* Effekte – bewusst dezent */}
+      <Sfx at={0} name="whoosh" vol={0.28} />
+      <Sfx at={0.35} name="whoosh-kurz" vol={0.15} />
+      {[0, 1, 2, 3, 4].map((k) => <Sfx key={k} at={T.dots + k * 0.22} name="pop-hoch" vol={0.22} />)}
+      <Sfx at={T.card2} name="whoosh" vol={0.2} />
+      <Sfx at={T.sticker} name="stamp" vol={0.38} />
+      <Sfx at={T.oder} name="pop" vol={0.25} />
+      <Sfx at={T.choiceA} name="pop" vol={0.28} />
+      <Sfx at={T.choiceB} name="pop-hoch" vol={0.28} />
+      <Sfx at={T.count} name="tick" vol={0.42} />
+      <Sfx at={T.count + 1} name="tick" vol={0.42} />
+      <Sfx at={T.count + 2} name="tock" vol={0.48} />
+      <Sfx at={T.count} name="heartbeat" vol={0.3} />
+      <Sfx at={T.count + 1} name="heartbeat" vol={0.35} />
+      <Sfx at={T.count + 2} name="heartbeat" vol={0.4} />
+      <Sfx at={T.count} name="riser" vol={0.14} />
+      <Sfx at={T.end} name="impact" vol={0.32} />
     </AbsoluteFill>
   );
 };
