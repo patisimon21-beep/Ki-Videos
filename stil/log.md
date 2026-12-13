@@ -59,3 +59,6 @@
 
 ## 2026-12-13 – 3D-Setup
 - Blender, Blender-MCP, FFmpeg-MCP (ffmpeg-mcp-lite), Remotion-Skills eingerichtet und getestet, Details stil/setup-3d.md.
+
+## 2026-12-13 – Chatterbox (gratis Stimme)
+- Installiert + getestet (Deutsch, Klon nach George). Übersicht der 9 Apps: stil/tools-9-apps.md
