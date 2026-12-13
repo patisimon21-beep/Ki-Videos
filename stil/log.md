@@ -19,4 +19,5 @@
 ## 2026-12-13 – Gemini-Key eingerichtet
 - Network secret gespeichert (Host generativelanguage.googleapis.com, Header x-goog-api-key), Test: 200, 70 Modelle.
 - Bildmodelle vorhanden (gemini-2.5-flash-image, gemini-3.1-flash-image, gemini-3-pro-image …),
-  aber Gratis-Kontingent für Bilder = 0 → 429. Bilder gehen erst mit aktivierter Abrechnung (Billing) in AI Studio.
+  Gratis-Kontingent für Bilder = 0 → Billing wurde aktiviert, Bilder funktionieren (Test 200).
+- Werkzeug: `scripts/bild.py "Beschreibung" out.png --format 9:16` (Standardmodell gemini-2.5-flash-image).

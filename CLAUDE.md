@@ -22,6 +22,6 @@ Fremde Videos nur zur Analyse, kein Material daraus übernehmen.
 
 ## Werkzeuge
 Remotion (`reels/`, rendern mit `--browser-executable=/opt/pw-browsers/chromium --image-format=png --crf=12`),
-FFmpeg, Whisper, rembg (`scripts/freistellen.py`), Klon (`scripts/klon.py`), ElevenLabs-Stimme
+FFmpeg, Whisper, Gemini-Bilder (`scripts/bild.py`, Billing aktiv), rembg (`scripts/freistellen.py`), Klon (`scripts/klon.py`), ElevenLabs-Stimme
 (API-Key liegt in der Umgebung, Header xi-api-key). Text muss gestochen scharf sein.
 Keine unlizenzierte Musik einbauen – Musik fügt die Person in Instagram hinzu.
