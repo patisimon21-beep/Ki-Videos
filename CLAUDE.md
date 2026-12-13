@@ -25,3 +25,11 @@ Remotion (`reels/`, rendern mit `--browser-executable=/opt/pw-browsers/chromium 
 FFmpeg, Whisper, Gemini-Bilder (`scripts/bild.py`, Billing aktiv), rembg (`scripts/freistellen.py`), Klon (`scripts/klon.py`), ElevenLabs-Stimme
 (API-Key liegt in der Umgebung, Header xi-api-key). Text muss gestochen scharf sein.
 Keine unlizenzierte Musik einbauen – Musik fügt die Person in Instagram hinzu.
+
+## Instagram API (verbunden 2026-12-13)
+- Konto **@nochmal.nachdenken**, Instagram-Konto-ID `17841451255756474` (Business-Portfolio 178399919888334).
+- Gleicher Zugang wie Fitness: graph.facebook.com + rupload.facebook.com, System-User-Token „Claude“ (Network secrets,
+  nie selbst einfügen). Statistiken (`.../<media-id>/insights?...`) und Vorbild-Analyse (business_discovery, `curl -g`) gehen.
+- Posten: `python3 scripts/posten.py video.mp4 caption.txt` (Standard-Konto = @nochmal.nachdenken) lädt nur hoch;
+  `--veroeffentlichen` NUR nach ausdrücklichem OK der Person. Vorher immer nennen, auf WELCHES Konto gepostet wird
+  (@schaubep = Fitness, 17841421648524379 – nie verwechseln).

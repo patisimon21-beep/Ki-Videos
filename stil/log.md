@@ -45,3 +45,6 @@
   Kugel: `kugel-rollen.mp3` (weich, ~0.13) + `klack1-4.mp3` beim Hüpfen ins Fach.
 - Kugel fällt am Ende sichtbar ins Fach (Roulette3D `dropAt`, Sprünge bei ballBounces()).
 - Alle Effekte ca. halb so laut, Stimme klar vorne, Endmix ≈ −14/−15 LUFS.
+
+## 2026-12-13 – Instagram verbunden
+- @nochmal.nachdenken per API verbunden, Upload-Test ok (nichts veröffentlicht). Anzeigename steht noch auf „falschgedacht“.
