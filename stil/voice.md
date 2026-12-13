@@ -18,3 +18,9 @@ von "Hintergedanke" NICHT 1:1 nachbauen. Eigener Name + eigene Farbwelt.
 
 ## Offen
 Account-Name, Farbwelt, Stimme, erste Themen.
+
+## Look (Stand Demo 2026-12-13, vorläufig – Name/Farben noch offen)
+- Hintergrund Nachtviolett-Verlauf (#0d0a1f → #1c1240), Akzente Gold #f5c451, Rot #ff3b5c, Grün #2ee59d.
+- Schriften: Space Grotesk (Titel), Inter (Text), JetBrains Mono (Labels/Sticker).
+- Glas-Karten mit farbigem Glow, schräge Sticker für Zitate („MUSS DOCH KOMMEN“), Countdown-Ring zum Mitraten.
+- 3D-Objekt zum Thema in der unteren Hälfte, oben Titel + Karten, Untertitel bei y≈1530.

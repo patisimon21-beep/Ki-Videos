@@ -2,3 +2,11 @@
 
 - 2026-12-13: Projekt angelegt.
 - 2026-12-13: 2 Vorbilder analysiert (beide @hintergedanke1).
+
+## 2026-12-13 – Demo „Spielerfehler“ (Grafik-Test)
+- 8,5 s Demo: 3D-Roulette (Three.js über @remotion/three), Glas-Karten, Phosphor-Icons, Countdown-Ring, Wort-für-Wort-Untertitel.
+- Stimme: ElevenLabs George (JBFqnCBsd6RMkjVDRZzb), eleven_multilingual_v2 – deutsch sauber (Brian verhört sich bei „muss“).
+- Bausteine wiederverwendbar: `reels/src/lib/` (brand.tsx = Farben/Fonts, ui.tsx = Card/Sticker/Captions/Countdown, Roulette3D.tsx).
+- Lottie installiert, aber LottieFiles-Seite ist im Netzwerk gesperrt → noch keine Lottie-Animationen.
+- Nächster Schritt: Google-Gemini-Key für KI-Figuren/Hintergründe.
+- Rendern 3D: zusätzlich `--gl=angle`.
