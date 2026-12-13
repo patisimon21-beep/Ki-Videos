@@ -10,3 +10,8 @@
 - Lottie installiert, aber LottieFiles-Seite ist im Netzwerk gesperrt → noch keine Lottie-Animationen.
 - Nächster Schritt: Google-Gemini-Key für KI-Figuren/Hintergründe.
 - Rendern 3D: zusätzlich `--gl=angle`.
+
+## 2026-12-13 – Rätsel 3 (Ziegenproblem) Skript
+- Skript in `skripte/2026-12-13-raetsel-3-tueren.md`. Bau startet, sobald der Gemini-Key in den Umgebungs-Einstellungen hinterlegt ist
+  (Network secret: Host generativelanguage.googleapis.com, Header x-goog-api-key).
+- Hinweis: Key wurde einmal im Chat gezeigt → in Google AI Studio löschen und neuen anlegen.
