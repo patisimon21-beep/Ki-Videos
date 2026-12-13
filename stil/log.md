@@ -48,3 +48,4 @@
 
 ## 2026-12-13 – Instagram verbunden
 - @nochmal.nachdenken per API verbunden, Upload-Test ok (nichts veröffentlicht). Anzeigename steht noch auf „falschgedacht“.
+- 2026-12-13: ERSTES REEL GEPOSTET auf @nochmal.nachdenken: Roulette/Spielerfehler v3, Media-ID 18133497950474315, https://www.instagram.com/reel/Dg6AwLyB9DX/ – Caption in skripte/2026-12-13-roulette-caption.txt. Versprochen: Auflösung (Teil 2) im nächsten Video.
