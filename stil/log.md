@@ -55,7 +55,7 @@
 - George-Stimme 1.1x schneller, eigene Sounds: Türknarzen, Ziegen-Meckern, Ticks, Herzschlag.
 - Countdown sitzt unter den Türen (auf Tür 2 sah die "2" doppelt aus).
 - render_sauber.sh repariert (brach bei vielen Bildern still ab, `head -1` + pipefail).
-- Video: raetsel3-v2.mp4, 0 kaputte Bilder, −14 LUFS. Caption: skripte/2026-12-13-raetsel-3-caption.txt. Noch NICHT gepostet.
+- Video: raetsel3-v2.mp4, 0 kaputte Bilder, −14 LUFS. Caption: skripte/2026-12-13-raetsel-3-caption.txt. Gepostet 2026-12-13: https://www.instagram.com/reel/Dg6GJgwRZq4/ (Media-ID 18353459914269240, Cover 11 s).
 
 ## 2026-12-13 – 3D-Setup
 - Blender, Blender-MCP, FFmpeg-MCP (ffmpeg-mcp-lite), Remotion-Skills eingerichtet und getestet, Details stil/setup-3d.md.

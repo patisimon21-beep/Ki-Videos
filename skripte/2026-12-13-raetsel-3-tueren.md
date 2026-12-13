@@ -1,6 +1,6 @@
 # Rätsel 3: „3 Türen, 1 Auto“ (Ziegenproblem)
 
-Status: gebaut (raetsel3-v2.mp4), noch nicht gepostet
+Status: gepostet 2026-12-13 auf @nochmal.nachdenken, Media-ID 18353459914269240, https://www.instagram.com/reel/Dg6GJgwRZq4/
 Variante: Rätsel, NICHT auflösen → Kommentare. Auflösung = eigenes Folgevideo (Serie).
 Ziel-Länge: ca. 35 s, 9:16.
 
