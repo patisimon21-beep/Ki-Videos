@@ -31,6 +31,9 @@
 - ✅ Ponytail (DietrichGebert, kürzester Code, der funktioniert)
 - ✅ Taste Skill (Leonxlnx, besseres Design für Websites/UI)
 - ✅ Superpowers (war schon da, über claude.ai synchronisiert)
-- ❌ FreeLLMAPI bewusst NICHT: kein Plugin, sondern ein Server, der Claude durch fremde Gratis-Modelle ersetzt und
-  API-Keys von vielen Anbietern braucht. Code würde an diese Anbieter gehen.
+- ⚠️ FreeLLMAPI (tashfeenahmed/freellmapi): auf Wunsch installiert, läuft in der Cloud unter http://127.0.0.1:3001
+  (Daten/Config in /root/.freellmapi, Start: `cd /home/user/plugins/freellmapi/server && ENCRYPTION_KEY=... FREEAPI_CONFIG_PATH=/root/.freellmapi/config.json node dist/index.js`).
+  Keys stehen als Platzhalter "proxy-injected" für groq, cerebras, openrouter in der Config – der echte Key muss als
+  Network secret der Umgebung rein (Host api.groq.com, Authorization: Bearer). Groq-Formular wurde am 2026-12-13 abgelehnt → noch KEIN Key, Router liefert noch nichts.
+  Wichtig: Antworten kommen dann von freien Fremd-Modellen (Llama/Qwen …), nicht von Claude. Nicht im Setup-Skript (Neustart pro Session manuell).
 - Alles steht im Setup-Skript der Cloud-Umgebung und wird pro neuer Session neu installiert.
