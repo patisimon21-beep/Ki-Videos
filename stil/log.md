@@ -32,3 +32,8 @@
 
 ## 2026-12-13 – Account-Name
 - @nochmal.nachdenken gesichert (@falschgedacht war vergeben).
+
+## 2026-12-13 – Profilbild-Entwürfe
+- `profil/`: v1 Gold-Gehirn mit Ring, v2 Gold-Fragezeichen mit Kreispfeil, v3 Glühbirnen-Maskottchen, v4 scharfe Grafik
+  (Fragezeichen im Kreispfeil = „nochmal nachdenken“, Quelle `profil/logo-grafik.html`). Gemini-Bilder als 1:1, Originale + nah-Zooms.
+- Entscheidung der Person steht noch aus.

@@ -1,0 +1,18 @@
+<html><head><style>
+@font-face{font-family:SG;src:url('../fonts/SpaceGrotesk.ttf');font-weight:300 700}
+body{margin:0}
+</style></head><body>
+<svg width="1080" height="1080" viewBox="0 0 1080 1080" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <radialGradient id="bg" cx="50%" cy="45%" r="70%"><stop offset="0" stop-color="#2a1a5e"/><stop offset="0.55" stop-color="#1c1240"/><stop offset="1" stop-color="#0a0718"/></radialGradient>
+  <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset="0.5" stop-color="#f5c451"/><stop offset="1" stop-color="#d99a1e"/></linearGradient>
+  <filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="16" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ </defs>
+ <rect width="1080" height="1080" fill="url(#bg)"/>
+ <!-- Kreispfeil: 300 Grad Bogen -->
+ <g filter="url(#glow)">
+  <path d="M 540 215 A 325 325 0 1 1 258.5 377.5" fill="none" stroke="url(#gold)" stroke-width="46" stroke-linecap="round"/>
+  <polygon points="301,303.9 204.8,346.5 312.2,408.5" fill="#fbd56e" stroke="#fbd56e" stroke-width="10" stroke-linejoin="round"/>
+  <text x="540" y="705" text-anchor="middle" font-family="SG" font-weight="700" font-size="500" fill="url(#gold)">?</text>
+ </g>
+</svg></body></html>
