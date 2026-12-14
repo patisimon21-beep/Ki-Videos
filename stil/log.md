@@ -69,3 +69,6 @@ Analysiert (stil/analysen/2026-12-14-vorbild-umgedacht-fahrertest.md), Idee "Bre
 ## 2026-12-14 Eis-Reel (Überlebens-Check #1) gebaut
 Komposition reels/src/Eis1.tsx (36 s), Stimme George (reels/public/eis/stimme.mp3 + eisWords.ts), Eis-Hintergrund (eis-bg.png), Sounds mit earshot (sfx/eis-*.mp3).
 Skript + Auflösung: skripte/2026-12-14-eis-einbruch.md. Fakten: Samariterbund/t-online/Travelbook (DLRG-Seiten nicht abrufbar). NICHT gepostet, wartet auf OK der Person.
+
+## 2026-12-14 THE UNKNOWN Pilot "8 Minuten" v1
+Blender (Cycles CPU, 720p, 48 Samples, ~2 h Render) + Remotion Unknown8 + ElevenLabs-Stimme Rainer Dubois (294 Credits, Gratis-Kontingent). Datei THE_UNKNOWN/8-minuten/unknown8-v1.mp4 (nicht im Git). NICHT gepostet. Fakt-Check online steht noch aus.
