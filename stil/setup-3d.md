@@ -66,3 +66,15 @@ Von den 10 war der Rest schon installiert. Neu (Cloud, geprüft: keine Hooks):
 - ✅ Cloud-Setup-Skript und Mac-Setup kennen jetzt: earshot, sfxwright, openmotion, shorts, ffmpeg-usage (ungetestet bis zu einer frischen Sitzung)
 - ❌ Openverse (api.openverse.org) ist in der Cloud gesperrt → keine fertigen Sounds von dort; ginge nur nach Freigabe des Hosts.
 - Regel (Wunsch der Person): alles Installierte sofort überall eintragen (Setup-Skript Cloud + Mac, stil/setup-3d.md, beide Repos).
+
+## 2026-12-14: ZIP "Pozy – Claude Sound Effects" (pozy.ai)
+Inhalt: nur Anleitungen (Install.md, Guide.md, 5 Prompts), kein Programmcode. Die 3 Werkzeuge (earshot, sfxwright, Openverse) sind schon eingerichtet.
+❌ Pozy-Plugin (mcp.pozy.ai, Bezahldienst, Karte nötig, würde Posten übernehmen) bewusst NICHT verbunden: wir posten selbst über die Instagram-API, nur nach ausdrücklichem OK.
+Openverse-Tipp: bei CC BY die Zeile aus dem Feld `attribution` in CREDITS.md + Caption; NC/ND-Dateien meiden.
+
+## 2026-12-14: FreeLLMAPI getestet
+Groq-Schlüssel als Network secret (api.groq.com) gespeichert. Server starten: `cd /home/user/plugins/freellmapi/server && (set -a; . /root/.freellmapi/env; set +a; PORT=3001 HOST=127.0.0.1 nohup node dist/index.js &)`.
+Zugangsschlüssel: Login über /api/auth/login (Daten in /root/.freellmapi/config.json), dann GET /api/settings/api-key. Test: POST /v1/chat/completions → 200, Antwort von Groq-Modell (gpt-oss-safeguard-20b). Zugangsschlüssel NIE in ein Repo oder den Chat schreiben.
+OpenRouter ist in der Cloud gesperrt (403), nur Groq läuft. Nicht im Setup-Skript.
+
+- ✅ 2026-12-14 find-skills (vercel-labs/skills, Skill zum Suchen weiterer Skills; Suche läuft über skills.sh, in der Cloud evtl. gesperrt)
