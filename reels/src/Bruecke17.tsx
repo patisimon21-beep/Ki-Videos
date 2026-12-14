@@ -26,13 +26,13 @@ const MINS = [2, 1, 5, 1, 10];
 const gameMin = (t: number) => sched.trips.reduce((a, tr, i) => a + MINS[i] * cl(t, tr.t0, tr.t1, Easing.linear), 0);
 export const Bruecke17: React.FC = () => {
   const {t, f} = useT(); const hd: any = (heads as any)[Math.min(f, (heads as any).length - 1)];
-  const zs = t >= 10.4 && t < 17 ? 1.14 : 1; const m = gameMin(t); const over = m > 17;
+  const zs = (t >= 10.4 && t < 17 ? 1.14 : 1) * (1 + [0.05, 4.4, 7.7, 10.4, 17.0, 22.9].reduce((a, c) => a + (t >= c ? 0.05 * Math.exp(-(t - c) * 9) : 0), 0)); const shk = t >= 21.52 && t < 22.4 ? Math.sin(t * 90) * 16 * Math.exp(-(t - 21.52) * 3) : 0; const m = gameMin(t); const over = m > 17;
   const mm = (x: number) => `${String(Math.floor(x)).padStart(2, '0')}:${String(Math.floor((x % 1) * 60)).padStart(2, '0')}`;
   const showTimer = t >= 16.9 && t < 22.85;
   return (
     <AbsoluteFill style={{background: '#000'}}>
       <Fonts /><style>{`@font-face {font-family: 'Anton'; src: url('${staticFile('Anton-Regular.ttf')}');}`}</style>
-      <OffthreadVideo src={staticFile('b17/welt.mp4')} muted style={{width: 1080, height: 1920, objectFit: 'cover', transform: `scale(${zs})`, transformOrigin: '50% 0%'}} />
+      <OffthreadVideo src={staticFile('b17/welt.mp4')} muted style={{width: 1080, height: 1920, objectFit: 'cover', transform: `translateX(${shk}px) scale(${zs})`, transformOrigin: t >= 10.4 && t < 17 ? '50% 0%' : '50% 50%'}} />
       {/* Hook: Limit */}
       {t < 4.3 && <div style={{position: 'absolute', top: 210, left: 0, right: 0, textAlign: 'center', fontFamily: 'Anton', ...pop(t, 0.05)}}>
         <div style={{fontSize: 430, lineHeight: 1, color: GOLD, textShadow: '0 12px 0 rgba(0,0,0,0.4), 0 0 0 #fff', WebkitTextStroke: '10px #fff', paintOrder: 'stroke fill'}}>17</div>
@@ -48,7 +48,7 @@ export const Bruecke17: React.FC = () => {
       {showTimer && <div style={{position: 'absolute', top: 190, left: 0, right: 0, textAlign: 'center'}}>
         <div style={{fontFamily: 'JetBrains Mono', fontWeight: 800, fontSize: 190, color: over ? RED : '#fff', WebkitTextStroke: '8px #1b1230', paintOrder: 'stroke fill'}}>{mm(m)}</div>
         <div style={{display: 'inline-block', marginTop: 6, background: '#1b1230', color: GOLD, fontFamily: 'JetBrains Mono', fontWeight: 800, fontSize: 40, letterSpacing: 4, padding: '6px 22px', borderRadius: 14, border: `3px solid ${C.stroke}`}}>LIMIT 17:00</div></div>}
-      {t >= 21.9 && t < 22.85 && <div style={{position: 'absolute', top: 600, left: 0, right: 0, textAlign: 'center', transform: `rotate(-8deg) scale(${1 + 0.15 * Math.exp(-(t - 21.9) * 8)})`}}><span style={{background: RED, color: '#fff', fontFamily: 'Anton', fontSize: 160, padding: '0 40px', border: '10px solid #fff', borderRadius: 18}}>ZU SPÄT!</span></div>}
+      {t >= 21.75 && t < 22.85 && <div style={{position: 'absolute', top: 600, left: 0, right: 0, textAlign: 'center', transform: `rotate(-8deg) scale(${1 + 0.15 * Math.exp(-(t - 21.75) * 8)})`}}><span style={{background: RED, color: '#fff', fontFamily: 'Anton', fontSize: 160, padding: '0 40px', border: '10px solid #fff', borderRadius: 18}}>ZU SPÄT!</span></div>}
       {/* Finale */}
       {t >= 22.9 && <div style={{position: 'absolute', top: 260, left: 0, right: 0, textAlign: 'center', fontFamily: 'Anton'}}>
         <div style={{fontSize: 520, lineHeight: 1, color: GOLD, WebkitTextStroke: '12px #fff', paintOrder: 'stroke fill', ...pop(t, 23.7)}}>17?</div>
@@ -60,7 +60,7 @@ export const Bruecke17: React.FC = () => {
       <Sfx at={0.05} name="impact" vol={0.5} /><Sfx at={4.4} name="whoosh-kurz" vol={0.25} /><Sfx at={7.7} name="whoosh-kurz" vol={0.25} /><Sfx at={9.05} name="stamp" vol={0.4} /><Sfx at={10.4} name="whoosh-kurz" vol={0.25} />
       {[11.0, 11.72, 12.56, 13.28].map((x) => <Sfx key={x} at={x} name="pop" vol={0.5} />)}
       {sched.trips.map((tr, i) => <Sfx key={'tt' + i} at={tr.t0} name="tick" vol={0.35} />)}
-      <Sfx at={17} name="whoosh" vol={0.25} /><Sfx at={21.9} name="stamp" vol={0.8} /><Sfx at={22.9} name="whoosh" vol={0.35} /><Sfx at={23.7} name="pop-hoch" vol={0.5} /><Sfx at={25.45} name="ding" vol={0.4} />
+      <Sfx at={17} name="whoosh" vol={0.25} /><Sfx at={21.52} name="impact" vol={0.9} /><Sfx at={21.75} name="stamp" vol={0.8} /><Sfx at={22.9} name="whoosh" vol={0.35} /><Sfx at={23.7} name="pop-hoch" vol={0.5} /><Sfx at={25.45} name="ding" vol={0.4} />
     </AbsoluteFill>
   );
 };
