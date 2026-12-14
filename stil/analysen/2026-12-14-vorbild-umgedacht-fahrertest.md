@@ -22,4 +22,4 @@ Rot, Blau oder Gelb? Schreib deine Farbe in die Kommentare. / Auflösung in 48 S
 - Format "Test + 3 Farb-Optionen + Auflösung in 48 h" = genau das Rätsel-Muster, Serien-Nummer im Kopf ("RÄTSEL #4").
 - Kommentar-Feld als Mock-Eingabe am Ende, Chips mit Fakten, Zähler für Spannung.
 - Sprecher klar und knapp; 3 Optionen statt A/B erhöht Kommentare.
-- Eigene Folge-Idee: Denkfehler im Alltag als Szenario mit Zeitdruck (siehe ideen.md: "Bremsweg-Denkfehler").
+- Vorbild nur für Format/Aufbau nutzen, NICHT für Thema oder Szenario (Auto, Schnee, Tempo wären 1:1 kopiert).
