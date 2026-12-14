@@ -26,13 +26,13 @@ const MINS = [2, 1, 5, 1, 10];
 const gameMin = (t: number) => sched.trips.reduce((a, tr, i) => a + MINS[i] * cl(t, tr.t0, tr.t1, Easing.linear), 0);
 export const Bruecke17: React.FC = () => {
   const {t, f} = useT(); const hd: any = (heads as any)[Math.min(f, (heads as any).length - 1)];
-  const m = gameMin(t); const over = m > 17;
+  const zs = t >= 10.4 && t < 17 ? 1.14 : 1; const m = gameMin(t); const over = m > 17;
   const mm = (x: number) => `${String(Math.floor(x)).padStart(2, '0')}:${String(Math.floor((x % 1) * 60)).padStart(2, '0')}`;
   const showTimer = t >= 16.9 && t < 22.85;
   return (
     <AbsoluteFill style={{background: '#000'}}>
-      <Fonts />
-      <OffthreadVideo src={staticFile('b17/welt.mp4')} muted style={{width: 1080, height: 1920, objectFit: 'cover'}} />
+      <Fonts /><style>{`@font-face {font-family: 'Anton'; src: url('${staticFile('Anton-Regular.ttf')}');}`}</style>
+      <OffthreadVideo src={staticFile('b17/welt.mp4')} muted style={{width: 1080, height: 1920, objectFit: 'cover', transform: `scale(${zs})`, transformOrigin: '50% 0%'}} />
       {/* Hook: Limit */}
       {t < 4.3 && <div style={{position: 'absolute', top: 210, left: 0, right: 0, textAlign: 'center', fontFamily: 'Anton', ...pop(t, 0.05)}}>
         <div style={{fontSize: 430, lineHeight: 1, color: GOLD, textShadow: '0 12px 0 rgba(0,0,0,0.4), 0 0 0 #fff', WebkitTextStroke: '10px #fff', paintOrder: 'stroke fill'}}>17</div>
@@ -42,8 +42,8 @@ export const Bruecke17: React.FC = () => {
       {t >= 9.0 && t < 10.4 && <div style={{position: 'absolute', top: 420, left: 0, right: 0, textAlign: 'center', ...pop(t, 9.05)}}><span style={{background: '#fff', color: '#1b1230', fontFamily: 'Anton', fontSize: 120, padding: '6px 40px', borderRadius: 24, border: `8px solid ${RED}`}}>MAX. 2</span></div>}
       {/* Zeiten pro Person */}
       {t >= 10.4 && t < 17 && <>
-        <Chip x={hd.p1[0]} y={hd.p1[1]} text="1 MIN" t={t} a={11.0} /><Chip x={hd.p2[0]} y={hd.p2[1]} text="2 MIN" t={t} a={11.72} /><Chip x={hd.p3[0]} y={hd.p3[1]} text="5 MIN" t={t} a={12.56} /><Chip x={hd.p4[0]} y={hd.p4[1]} text="10 MIN" t={t} a={13.28} />
-        {t >= 14.5 && <div style={{position: 'absolute', top: 400, left: 0, right: 0, textAlign: 'center', fontFamily: 'Anton', fontSize: 84, color: '#fff', WebkitTextStroke: '6px #1b1230', paintOrder: 'stroke fill', lineHeight: 1.1, ...pop(t, 14.5)}}>ZU ZWEIT<br /><span style={{color: GOLD}}>= DER LANGSAME</span></div>}</>}
+        <Chip x={0.5 + (hd.p1[0] - 0.5) * 1.14} y={hd.p1[1] * 1.14} text="1 MIN" t={t} a={11.0} /><Chip x={0.5 + (hd.p2[0] - 0.5) * 1.14} y={hd.p2[1] * 1.14} text="2 MIN" t={t} a={11.72} /><Chip x={0.5 + (hd.p3[0] - 0.5) * 1.14} y={hd.p3[1] * 1.14} text="5 MIN" t={t} a={12.56} /><Chip x={0.5 + (hd.p4[0] - 0.5) * 1.14} y={hd.p4[1] * 1.14} text="10 MIN" t={t} a={13.28} />
+        {t >= 14.5 && <div style={{position: 'absolute', top: 200, left: 0, right: 0, textAlign: 'center', fontFamily: 'Anton', fontSize: 84, color: '#fff', WebkitTextStroke: '6px #1b1230', paintOrder: 'stroke fill', lineHeight: 1.1, ...pop(t, 14.5)}}>ZU ZWEIT<br /><span style={{color: GOLD}}>= DER LANGSAME</span></div>}</>}
       {/* Zeit-Anzeige beim Überqueren */}
       {showTimer && <div style={{position: 'absolute', top: 190, left: 0, right: 0, textAlign: 'center'}}>
         <div style={{fontFamily: 'JetBrains Mono', fontWeight: 800, fontSize: 190, color: over ? RED : '#fff', WebkitTextStroke: '8px #1b1230', paintOrder: 'stroke fill'}}>{mm(m)}</div>
