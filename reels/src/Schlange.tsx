@@ -12,12 +12,12 @@ const W: [number, number, string][] = [[0, 0.16, 'Die'], [0.24, 0.56, 'andere'],
   [16.16, 16.24, 'Und'], [16.32, 16.56, 'das'], [16.64, 16.88, 'merkst'], [16.96, 17.04, 'du'], [17.12, 17.36, 'dir.'], [17.68, 17.76, 'Wenn'], [17.84, 17.92, 'du'], [17.973, 18.24, 'schneller'], [18.32, 18.72, 'bist,'], [18.8, 19.04, 'vergisst'], [19.08, 19.12, 'du'], [19.2, 19.28, 'es'], [19.36, 19.96, 'sofort.'],
   [20.267, 20.32, 'Das'], [20.4, 20.48, 'ist'], [20.52, 20.72, 'nicht'], [20.8, 20.96, 'dein'], [21.04, 21.48, 'Pech.'], [21.6, 21.68, 'Das'], [21.76, 21.84, 'ist'], [21.92, 22.32, 'Mathe.'],
   [22.933, 23.36, 'Und,'], [23.44, 23.68, 'in'], [23.76, 24, 'welcher'], [24.08, 24.32, 'Schlange'], [24.4, 24.64, 'stehst'], [24.72, 24.8, 'du'], [24.88, 25.6, 'gerade?']];
-const YEL = '#ffd23f', INK = '#1b1230', RED = '#ff4d5e', GRN = '#2ee59d', BLU = '#3b82f6', CREAM = '#fff6e0';
-const cl = (t: number, a: number, b: number, e?: (x: number) => number) => interpolate(t, [a, b], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: e});
-const bk = Easing.out(Easing.back(2));
-const OUTL: React.CSSProperties = {WebkitTextStroke: '10px ' + INK, paintOrder: 'stroke fill', fontFamily: 'Anton', textShadow: '0 10px 0 rgba(0,0,0,0.25)'};
+export const YEL = '#ffd23f', INK = '#1b1230', RED = '#ff4d5e', GRN = '#2ee59d', BLU = '#3b82f6', CREAM = '#fff6e0';
+export const cl = (t: number, a: number, b: number, e?: (x: number) => number) => interpolate(t, [a, b], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: e});
+export const bk = Easing.out(Easing.back(2));
+export const OUTL: React.CSSProperties = {WebkitTextStroke: '10px ' + INK, paintOrder: 'stroke fill', fontFamily: 'Anton', textShadow: '0 10px 0 rgba(0,0,0,0.25)'};
 // --- Figur
-const Person: React.FC<{x: number; y: number; col: string; mood: 'grumpy' | 'happy' | 'neutral' | 'shock'; s?: number; you?: boolean; t: number; op?: number}> = ({x, y, col, mood, s = 1, you, t, op = 1}) => {
+export const Person: React.FC<{x: number; y: number; col: string; mood: 'grumpy' | 'happy' | 'neutral' | 'shock'; s?: number; you?: boolean; t: number; op?: number}> = ({x, y, col, mood, s = 1, you, t, op = 1}) => {
   const bob = Math.sin(t * 5 + x) * 3;
   return (
     <div style={{position: 'absolute', left: x, top: y + bob, transform: `translate(-50%,-50%) scale(${s})`, opacity: op}}>
@@ -51,7 +51,7 @@ const Lane: React.FC<{x: number; n: number; t: number; dep?: number[]; youIdx?: 
   );
 };
 const Beep: React.FC<{t: number; at: number; x: number; y: number}> = ({t, at, x, y}) => t > at && t < at + 0.35 ? <div style={{position: 'absolute', left: x, top: y - (t - at) * 120, transform: 'translate(-50%,-50%)', fontFamily: 'Anton', fontSize: 52, color: GRN, opacity: 1 - (t - at) / 0.35, ...{WebkitTextStroke: '6px ' + INK, paintOrder: 'stroke fill'}}}>PIEP</div> : null;
-const Big: React.FC<{text: React.ReactNode; t: number; a: number; b: number; top: number; size: number; col?: string; rot?: number}> = ({text, t, a, b, top, size, col = '#fff', rot = 0}) => {
+export const Big: React.FC<{text: React.ReactNode; t: number; a: number; b: number; top: number; size: number; col?: string; rot?: number}> = ({text, t, a, b, top, size, col = '#fff', rot = 0}) => {
   const x = cl(t, a, a + 0.28, bk); const o = Math.min(cl(t, a, a + 0.06), 1 - cl(t, b - 0.12, b));
   return <div style={{position: 'absolute', top, left: 0, right: 0, textAlign: 'center', fontSize: size, lineHeight: 1, color: col, transform: `scale(${x}) rotate(${rot}deg)`, opacity: o, ...OUTL}}>{text}</div>;
 };
@@ -61,7 +61,7 @@ const Pie: React.FC<{p: number; size: number; yours?: number}> = ({p, size, your
     {[0, 1, 2].map((i) => <path key={i} d={`M${r},${r} L${r + (r - 6) * Math.cos((i * 120 - 90) * Math.PI / 180)},${r + (r - 6) * Math.sin((i * 120 - 90) * Math.PI / 180)} A${r - 6},${r - 6} 0 0 1 ${r + (r - 6) * Math.cos(((i + 1) * 120 - 90) * Math.PI / 180)},${r + (r - 6) * Math.sin(((i + 1) * 120 - 90) * Math.PI / 180)} Z`}
       fill={i === yours ? YEL : i === 1 ? '#ff9ab0' : '#9ad1ff'} opacity={Math.min(1, p * 3 - i)} stroke={INK} strokeWidth={8} />)}</svg>);
 };
-const Flash: React.FC<{t: number; at: number}> = ({t, at}) => <AbsoluteFill style={{background: '#fff', opacity: t < at ? 0 : 0.7 * Math.max(0, 1 - (t - at) / 0.12), pointerEvents: 'none'}} />;
+export const Flash: React.FC<{t: number; at: number}> = ({t, at}) => <AbsoluteFill style={{background: '#fff', opacity: t < at ? 0 : 0.7 * Math.max(0, 1 - (t - at) / 0.12), pointerEvents: 'none'}} />;
 
 export const Schlange: React.FC = () => {
   const {t} = useT();
