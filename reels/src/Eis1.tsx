@@ -73,6 +73,7 @@ export const Eis1: React.FC = () => {
   const oGelb = ease(t, T.gelb + 0.6, T.gelb + 1.2) * (1 - ease(t, T.nur - 0.1, T.nur + 0.3));
   const trailP = interpolate(t, [T.blau + 0.8, T.blau + 3.2], [0, TRAIL.length], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   const dim = ease(t, T.nur + 1.8, T.nur + 2.4) * 0.5;
+  const hookIn = useIn(0, 8);
   const endIn = useIn(T.ende, 9);
   const folgClick = t > T.folg + 0.9; const clickS = useIn(T.folg + 0.9, 8);
   const commentText = 'Rot, Blau oder Gelb?'.slice(0, Math.max(0, Math.floor((t - (T.komm + 0.5)) * 14)));
@@ -130,7 +131,7 @@ export const Eis1: React.FC = () => {
 
       {/* Hook-Titel */}
       {t < T.wasser + 0.3 && <div style={{position: 'absolute', top: 175, width: '100%', textAlign: 'center', opacity: 1 - ease(t, T.wasser - 0.2, T.wasser + 0.3),
-        transform: `scale(${0.5 + 0.5 * Math.min(1, useIn(0, 8))})`, fontFamily: 'Space Grotesk', fontWeight: 700, fontSize: 190, letterSpacing: -4, color: '#fff',
+        transform: `scale(${0.5 + 0.5 * Math.min(1, hookIn)})`, fontFamily: 'Space Grotesk', fontWeight: 700, fontSize: 190, letterSpacing: -4, color: '#fff',
         textShadow: `0 6px 0 rgba(0,0,0,0.5), 0 0 60px ${RED}`}}>KRACK<span style={{color: RED}}>!</span></div>}
       {t > 0.9 && t < T.wasser + 0.3 && <div style={{position: 'absolute', top: 400, width: '100%', textAlign: 'center', opacity: ease(t, 1.0, 1.3) * (1 - ease(t, T.wasser - 0.1, T.wasser + 0.3)),
         fontFamily: 'Space Grotesk', fontWeight: 700, fontSize: 80, color: ICE}}>DU BRICHST EIN.</div>}
