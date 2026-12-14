@@ -31,9 +31,13 @@
 - ✅ Ponytail (DietrichGebert, kürzester Code, der funktioniert)
 - ✅ Taste Skill (Leonxlnx, besseres Design für Websites/UI)
 - ✅ Superpowers (war schon da, über claude.ai synchronisiert)
-- ⚠️ FreeLLMAPI (tashfeenahmed/freellmapi): auf Wunsch installiert, läuft in der Cloud unter http://127.0.0.1:3001
-  (Daten/Config in /root/.freellmapi, Start: `cd /home/user/plugins/freellmapi/server && ENCRYPTION_KEY=... FREEAPI_CONFIG_PATH=/root/.freellmapi/config.json node dist/index.js`).
-  Keys stehen als Platzhalter "proxy-injected" für groq, cerebras, openrouter in der Config – der echte Key muss als
-  Network secret der Umgebung rein (Host api.groq.com, Authorization: Bearer). Groq-Formular wurde am 2026-12-13 abgelehnt → noch KEIN Key, Router liefert noch nichts.
-  Wichtig: Antworten kommen dann von freien Fremd-Modellen (Llama/Qwen …), nicht von Claude. Nicht im Setup-Skript (Neustart pro Session manuell).
+- ❌ FreeLLMAPI bewusst NICHT: kein Plugin, sondern ein Server, der Claude durch fremde Gratis-Modelle ersetzt und
+  API-Keys von vielen Anbietern braucht. Code würde an diese Anbieter gehen.
 - Alles steht im Setup-Skript der Cloud-Umgebung und wird pro neuer Session neu installiert.
+
+## Nachtrag 2026-12-14 (Reel "3 Plugins")
+- ✅ Unslop (heydamir/unslop, Skill: macht KI-aussehendes UI zu echtem Design)
+- ✅ Agent-Reach 1.6.2 (Panniantong/Agent-Reach, nur lesen: GitHub, YouTube-Untertitel, Reddit, Web ohne Login;
+  Instagram/LinkedIn/X nur mit Login der Person – Login macht sie selbst, Claude fragt nie nach Passwörtern).
+  NIE das PyPI-Paket "agent-reach" installieren (fremdes Projekt). In der Cloud sind viele Seiten gesperrt.
+- Ponytail war schon da.
