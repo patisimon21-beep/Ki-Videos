@@ -62,3 +62,6 @@
 
 ## 2026-12-13 – Chatterbox (gratis Stimme)
 - Installiert + getestet (Deutsch, Klon nach George). Übersicht der 9 Apps: stil/tools-9-apps.md
+
+## 2026-12-14 Vorbild @umgedacht.tv "Fahrertest #1"
+Analysiert (stil/analysen/2026-12-14-vorbild-umgedacht-fahrertest.md), Idee "Bremsweg-Test" in ideen.md. Nicht gepostet (fremdes Video).

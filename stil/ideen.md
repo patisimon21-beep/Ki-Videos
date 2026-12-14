@@ -10,3 +10,4 @@ Format-Vorbild: stil/analysen/2026-12-14-vorbild-technikverstehen-presafe.md ("a
 | Flugzeug-Löcher (Survivorship Bias) | "Die Army wollte Flugzeuge genau da panzern, wo die Löcher waren. Falsch." | Man sieht nur die Rückkehrer | offen |
 | Warum die andere Schlange immer schneller ist | "Du stehst IMMER in der langsamsten Schlange. Mathematisch." | Bei 3 Kassen ist 2/3 eine andere schneller | offen |
 | Ankereffekt beim Preis | "Dieser Preis ist nur da, damit du den anderen kaufst." | Köder-/Ankerpreis | offen |
+| Bremsweg-Test (nach @umgedacht.tv-Muster) | "Du fährst 50 statt 30. Wie viel länger ist dein Bremsweg?" | Bremsweg wächst im Quadrat, nicht linear (nur 1,7x Tempo → ~2,8x Weg). Rot/Blau/Gelb-Optionen, Auflösung nach 48 h | offen |
